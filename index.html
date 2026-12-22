@@ -57,34 +57,22 @@ main:focus { outline: none; }
 .skip:focus { top: 16px; }
 
 /* ---- header ---- */
-.bar { border-bottom: 1px solid rgba(255,198,0,.35); }
-.bar .wrap { display: flex; align-items: center; gap: 12px; min-height: 80px; }
+.bar .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding-top: 12px; padding-bottom: 12px; }
 .bar svg, .foot svg { flex: none; display: block; }
-.wordmark { font-family: var(--font-heading); font-size: 1.125rem; }
-
-.hero { padding: 64px 0; }
-.overline {
-  display: inline-block; padding: 4px 12px; margin-bottom: 16px; border-radius: 4px;
-  background: rgba(255,198,0,.1); color: var(--color-gold);
-  font-family: var(--font-heading); font-size: .8125rem;
-  letter-spacing: .12em; text-transform: uppercase;
-}
-h1 {
-  font-family: var(--font-heading); font-weight: 700;
-  font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.05;
-}
-.total { margin-top: 16px; min-height: 1.5em; font-size: 1.125rem; color: var(--color-text-soft); }
+.wordmark { font-family: var(--font-heading); font-size: 1.125rem; padding-right: 12px; border-right: 1px solid rgba(255,198,0,.35); }
+h1 { font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; line-height: 1.2; }
+.total { margin-left: auto; color: var(--color-text-soft); }
 
 /* ---- sections ---- */
-.section { padding: 42px 0 64px; background: var(--color-bg-dark-2); border-top: 1px solid rgba(252,252,252,.09); }
+.section { padding: 20px 0 32px; background: var(--color-bg-dark-2); border-top: 1px solid rgba(252,252,252,.09); }
 .section-alt { background: var(--color-bg-dark); }
-.section-hdr { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-h2 { font-family: var(--font-heading); font-weight: 700; font-size: 1.6875rem; line-height: 1.2; }
+.section-hdr { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+h2 { font-family: var(--font-heading); font-weight: 700; font-size: 1.375rem; line-height: 1.2; }
 .section-count { color: var(--color-text-soft); }
 
 .grid {
-  list-style: none; display: grid; gap: 24px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  list-style: none; display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
 }
 
 /* ---- card: colour band, notched gold link strip, light body ---- */
@@ -97,7 +85,7 @@ h2 { font-family: var(--font-heading); font-weight: 700; font-size: 1.6875rem; l
 }
 .card-band {
   display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-  padding: 20px 16px 20px 20px;
+  padding: 12px 12px 12px 16px;
   background: var(--color-forest-green); color: var(--color-text-light);
   border-bottom: 2px solid var(--color-maroon);
 }
@@ -106,7 +94,7 @@ h2 { font-family: var(--font-heading); font-weight: 700; font-size: 1.6875rem; l
 .card.poc       .card-band { background: var(--color-blue); }
 
 .card-heading { flex: 1; min-width: 0; }
-.card-tag { font-family: var(--font-heading); font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+.card-tag { font-family: var(--font-heading); font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
 h3 { font-family: var(--font-heading); font-weight: 700; font-size: 1.125rem; line-height: 1.25; overflow-wrap: anywhere; }
 h3 a { color: inherit; text-decoration: none; }
 h3 a::after { content: ""; position: absolute; inset: 0; }   /* whole card is the target */
@@ -114,17 +102,18 @@ h3 a::after { content: ""; position: absolute; inset: 0; }   /* whole card is th
 
 .strip {
   flex: none; display: flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; border-radius: 4px 16px 4px 4px;
+  width: 32px; height: 32px; border-radius: 4px 12px 4px 4px;
   background: var(--color-gold); box-shadow: inset 0 0 0 2px var(--color-maroon);
   transition: transform .12s ease;
 }
 
-.card-body { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 20px; }
+.card-body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 12px 16px; }
 .card-details {
-  margin-top: auto; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px;
+  margin-top: auto; display: grid; grid-template-columns: auto 1fr; gap: 0 12px;
   font-size: .8125rem;
 }
-.card-desc + .card-details { padding-top: 16px; border-top: 1px solid rgba(94,0,53,.25); }
+.card-desc { line-height: 1.4; }
+.card-desc + .card-details { padding-top: 8px; border-top: 1px solid rgba(94,0,53,.25); }
 .card-details dd { overflow-wrap: anywhere; text-align: right; }
 
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
@@ -136,10 +125,11 @@ h3 a::after { content: ""; position: absolute; inset: 0; }   /* whole card is th
 /* ---- messages and footer ---- */
 .status { padding: 42px 0; font-size: 1.125rem; }
 code { font-family: ui-monospace, "Courier New", monospace; font-size: .9em; padding: 2px 6px; border-radius: 4px; background: rgba(252,252,252,.12); }
-.foot { border-top: 1px solid rgba(255,198,0,.35); padding: 32px 0; font-size: .8125rem; color: var(--color-text-soft); }
+.foot { border-top: 1px solid rgba(255,198,0,.35); padding: 16px 0; font-size: .8125rem; color: var(--color-text-soft); }
 .foot .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
 .foot-brand { display: flex; align-items: center; gap: 12px; }
 
+@media (max-width: 480px) { .wordmark { border-right: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .card, .strip { transition: none; }
   .card:hover, .card:active, .card:hover .strip { transform: none; }
@@ -152,17 +142,12 @@ code { font-family: ui-monospace, "Courier New", monospace; font-size: .9em; pad
 <body>
 <a class="skip" href="#listing">Skip to the list</a>
 
-<header>
-  <div class="bar"><div class="wrap">
-    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" aria-hidden="true" focusable="false" viewBox="0 0 53 54" fill="none"> <path d="M 26.493 53.998 C 41.124 53.998 52.985 41.91 52.985 26.999 C 52.985 12.088 41.124 0 26.493 0 C 11.861 0 0 12.088 0 26.999 C 0 41.91 11.861 53.998 26.493 53.998 Z" fill="#FFC600"></path> <g transform="translate(9.588 7.558)"><path d="M 18.21 0.316 C 17.493 -0.105 16.318 -0.105 15.601 0.316 L 1.305 8.728 C 0.588 9.15 0 10.186 0 11.031 L 0 27.853 C 0 28.698 0.586 29.734 1.305 30.156 L 15.601 38.568 C 16.318 38.989 17.493 38.989 18.21 38.568 L 32.506 30.156 C 33.223 29.734 33.811 28.698 33.811 27.853 L 33.811 11.031 C 33.811 10.186 33.225 9.15 32.506 8.728 L 18.21 0.316 Z M 31.299 20.754 C 31.299 21.599 30.713 22.636 29.995 23.061 L 18.208 30.036 C 17.491 30.459 16.318 30.459 15.603 30.036 L 3.816 23.061 C 3.099 22.637 2.512 21.599 2.512 20.754 L 2.512 19.518 C 2.512 18.673 3.099 18.329 3.816 18.754 L 15.603 25.73 C 16.32 26.153 17.493 26.153 18.208 25.73 L 29.995 18.754 C 30.713 18.331 31.299 18.675 31.299 19.518 L 31.299 20.754 Z M 31.299 14.612 C 31.299 15.457 30.713 16.494 29.995 16.919 L 18.208 23.894 C 17.491 24.318 16.318 24.318 15.603 23.894 L 3.816 16.919 C 3.099 16.496 2.512 15.457 2.512 14.612 L 2.512 13.377 C 2.512 12.532 3.099 12.187 3.816 12.613 L 15.603 19.588 C 16.32 20.011 17.493 20.011 18.208 19.588 L 29.995 12.613 C 30.713 12.189 31.299 12.534 31.299 13.377 L 31.299 14.612 Z M 29.176 9.724 C 29.893 10.145 29.895 10.838 29.176 11.263 L 18.206 17.755 C 17.489 18.178 16.316 18.178 15.601 17.755 L 4.632 11.263 C 3.915 10.84 3.916 10.147 4.632 9.724 L 15.597 3.271 C 16.315 2.849 17.489 2.849 18.206 3.271 L 29.172 9.724 L 29.176 9.724 Z M 18.21 35.611 C 17.493 36.033 16.318 36.033 15.601 35.611 L 3.818 28.677 C 3.1 28.255 2.512 27.219 2.512 26.373 L 2.512 25.658 C 2.512 24.813 3.099 24.469 3.816 24.894 L 15.603 31.869 C 16.32 32.293 17.493 32.293 18.208 31.869 L 29.995 24.894 C 30.713 24.471 31.299 24.815 31.299 25.658 L 31.299 26.373 C 31.299 27.219 30.713 28.255 29.994 28.677 L 18.21 35.611 Z" fill="#5E0035" fill-rule="nonzero"></path></g> </svg>
-    <span class="wordmark">Hive IT</span>
-  </div></div>
-  <div class="hero"><div class="wrap">
-    <p class="overline">Index of this folder</p>
-    <h1 id="page-title">Scorecards and Guides</h1>
-    <p class="total" id="total-count" aria-live="polite"></p>
-  </div></div>
-</header>
+<header class="bar"><div class="wrap">
+  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" aria-hidden="true" focusable="false" viewBox="0 0 53 54" fill="none"> <path d="M 26.493 53.998 C 41.124 53.998 52.985 41.91 52.985 26.999 C 52.985 12.088 41.124 0 26.493 0 C 11.861 0 0 12.088 0 26.999 C 0 41.91 11.861 53.998 26.493 53.998 Z" fill="#FFC600"></path> <g transform="translate(9.588 7.558)"><path d="M 18.21 0.316 C 17.493 -0.105 16.318 -0.105 15.601 0.316 L 1.305 8.728 C 0.588 9.15 0 10.186 0 11.031 L 0 27.853 C 0 28.698 0.586 29.734 1.305 30.156 L 15.601 38.568 C 16.318 38.989 17.493 38.989 18.21 38.568 L 32.506 30.156 C 33.223 29.734 33.811 28.698 33.811 27.853 L 33.811 11.031 C 33.811 10.186 33.225 9.15 32.506 8.728 L 18.21 0.316 Z M 31.299 20.754 C 31.299 21.599 30.713 22.636 29.995 23.061 L 18.208 30.036 C 17.491 30.459 16.318 30.459 15.603 30.036 L 3.816 23.061 C 3.099 22.637 2.512 21.599 2.512 20.754 L 2.512 19.518 C 2.512 18.673 3.099 18.329 3.816 18.754 L 15.603 25.73 C 16.32 26.153 17.493 26.153 18.208 25.73 L 29.995 18.754 C 30.713 18.331 31.299 18.675 31.299 19.518 L 31.299 20.754 Z M 31.299 14.612 C 31.299 15.457 30.713 16.494 29.995 16.919 L 18.208 23.894 C 17.491 24.318 16.318 24.318 15.603 23.894 L 3.816 16.919 C 3.099 16.496 2.512 15.457 2.512 14.612 L 2.512 13.377 C 2.512 12.532 3.099 12.187 3.816 12.613 L 15.603 19.588 C 16.32 20.011 17.493 20.011 18.208 19.588 L 29.995 12.613 C 30.713 12.189 31.299 12.534 31.299 13.377 L 31.299 14.612 Z M 29.176 9.724 C 29.893 10.145 29.895 10.838 29.176 11.263 L 18.206 17.755 C 17.489 18.178 16.316 18.178 15.601 17.755 L 4.632 11.263 C 3.915 10.84 3.916 10.147 4.632 9.724 L 15.597 3.271 C 16.315 2.849 17.489 2.849 18.206 3.271 L 29.172 9.724 L 29.176 9.724 Z M 18.21 35.611 C 17.493 36.033 16.318 36.033 15.601 35.611 L 3.818 28.677 C 3.1 28.255 2.512 27.219 2.512 26.373 L 2.512 25.658 C 2.512 24.813 3.099 24.469 3.816 24.894 L 15.603 31.869 C 16.32 32.293 17.493 32.293 18.208 31.869 L 29.995 24.894 C 30.713 24.471 31.299 24.815 31.299 25.658 L 31.299 26.373 C 31.299 27.219 30.713 28.255 29.994 28.677 L 18.21 35.611 Z" fill="#5E0035" fill-rule="nonzero"></path></g> </svg>
+  <span class="wordmark">Hive IT</span>
+  <h1 id="page-title">Scorecards and Guides</h1>
+  <p class="total" id="total-count" aria-live="polite"></p>
+</div></header>
 
 <main id="listing" tabindex="-1">
   <div class="wrap"><p class="status" id="status" role="status">Loading the list&hellip;</p></div>
