@@ -1,17 +1,20 @@
 # Tech-stack scorecard — scoring methodology
 
-**Version 1.0 — approved 13 August 2026.** Companion to the
+**Version 1.1 — approved 17 December 2026.** Companion to the
 [Online Ecosystem Ethics Framework v4](guide-framework.html) and to the
-[stack impact calculator methodology](guide-stack-impact-calculator-methodology.html) v1.6,
-which covers the carbon and water **calculator** and is unchanged by this document. This
+[stack impact calculator methodology](guide-stack-impact-calculator-methodology.html) v1.7, which covers the carbon and water **calculator** and is unchanged by this document. This
 document covers the **scoring**: what kinds of thing the scorecard assesses, which criteria
 apply to them and in which state, what a competent search checks, and how a stack result is
 composed.
 
-The calculator reference is to **v1.6 specifically**, which restated the water bands at scores
+> **What changed in version 1.1** (17 December 2026). Two changes. First, the criterion 11 search instruments: the US federal lobbying register replaces OpenSecrets as the source of a nil, every nil needs a positive and a negative control, and the method for totalling a year from the register is set out. Three nils taken from OpenSecrets had proved false. Second, stale references to the calculator methodology, which pointed to v1.6, now point to v1.7, the current version, whose grid figures these documents already used. No score or figure changes. Version 1.0 was approved on 13 August 2026.
+
+The calculator reference is to **v1.7 specifically**, which re-based the three grid intensities
+to one dated Ember retrieval (9 September 2026); version 1.6 restated the water bands at scores
 1 and 0 to 2.3 L/kWh; version 1.5 moved the embodied-energy grid attribution so that all
 0.106 kWh/GB takes the world figure rather than a local one. Figures produced under v1.4 or
-earlier must be restated rather than carried forward.
+earlier must be restated rather than carried forward, and so must carbon figures published on
+v1.6 or earlier for any stack with a UK or EU audience share.
 
 Every statement below was checked against the published scorecard — the
 [public build](stack.html) and its internal twin — and the data behind it, most recently on
@@ -42,7 +45,7 @@ composite shown by default and dismissible (framework rule C1); evidence-coverag
 the not-disclosed rule with the search standards in section 7.
 
 *Declared deviation — criterion 12 not applicable for open-source entries.* Of the 92 entries,
-**42 are not scored on criterion 12 at all**: the 16 corporate-stewarded, 13 foundation and 13
+**42 are not scored on criterion 12 at all**: the 19 corporate-stewarded, 13 foundation and 10
 community entries. The exclusion is made by the governance rule in `GOVERNANCE_NA`, which lists
 criterion 12 for all three open-source governance classes, and `applicabilityOf()` resolves
 governance ahead of entity type — so for those entries the criterion returns **not applicable**,
@@ -63,10 +66,10 @@ as available future work, not a defect to be silently carried.
 
 *Declared deviation:* the calculator rescales the Sustainable Web Design model's published
 rating bands by the ratio of the current Ember world grid intensity to the intensity the
-bands were calibrated against (458.54 / 494 g CO₂e/kWh, giving thresholds of 0.111 g and
-0.334 g per page view). Keeping the published bands against a lower world intensity would
+bands were calibrated against (459.03 / 494 g CO₂e/kWh, giving thresholds of 0.1115 g and
+0.3345 g per page view). Keeping the published bands against a lower world intensity would
 flatter every site assessed. Full arithmetic in the
-[stack impact calculator methodology](guide-stack-impact-calculator-methodology.html) v1.6.
+[stack impact calculator methodology](guide-stack-impact-calculator-methodology.html) v1.7.
 
 *Declared domain binding — the criterion 7 (workers and labour) scale.* Framework v4's
 criterion levels are adopted without departure, but they do not say where the boundaries fall
@@ -242,18 +245,18 @@ nils are recorded in the rulings files rather than here, because that list grows
 ## 5. Constants and models
 
 All calculator constants are defined in the
-[stack impact calculator methodology](guide-stack-impact-calculator-methodology.html) **v1.6** and
+[stack impact calculator methodology](guide-stack-impact-calculator-methodology.html) **v1.7** and
 referenced here rather than repeated. Framework v4 requirement 4 asks for a **source and a
-date** against every constant, so both are given below; where a date cannot be established from
+date** against every constant. **E17 enforces that.** Both are given below; where a date cannot be established from
 the source itself, that is said rather than guessed.
 
 | Constant | Value | Source | Date |
 |---|---|---|---|
 | SWD v4 energy intensity | 0.30 kWh/GB — operational 0.194 (data centre 0.055, network 0.059, device 0.080), embodied 0.106 (data centre 0.012, network 0.013, device 0.081) | Sustainable Web Design Model version 4, `sustainablewebdesign.org/estimating-digital-emissions/` | **The page carries no publication date we have recorded.** Model version 4 identifies it; the figures were transcribed from the built tool on 29 July 2026 and re-verified against it on 13 August 2026 |
-| Grid intensities | UK 217.33, EU 209.64, World 458.54 g CO₂e/kWh | Ember, Yearly Electricity Data, "Total generation" (lifecycle CO₂e) | 2025 release. **The retrieval date is not recorded** in the calculator methodology; the figures were re-verified in the built tool on 13 August 2026 |
-| Rescaled rating bands | 0.111 g and 0.334 g per page view (SWD's published 0.12 / 0.36 × 458.54 / 494) | SWD v4 Digital Carbon Ratings thresholds, rescaled — a declared deviation, section 1 | Rescaling introduced in calculator methodology v1.4, July 2026 |
+| Grid intensities | UK 222.18, EU 210.13, World 459.03 g CO₂e/kWh | Ember, Yearly Electricity Data, "Total generation" (lifecycle CO₂e), "World"/EU/United Kingdom 2025 | **Retrieved 9 September 2026** and re-based as one set (calculator methodology v1.7). The previous constants recorded a release but no retrieval date, and could not afterwards be matched to any single year of Ember's data — which is why the date is now part of the citation |
+| Rescaled rating bands | 0.1115 g and 0.3345 g per page view (SWD's published 0.12 / 0.36 × 459.03 / 494) | SWD v4 Digital Carbon Ratings thresholds, rescaled — a declared deviation, section 1 | Rescaling introduced in calculator methodology v1.4, July 2026 |
 | Score-0 water fallback | 2.30 L/kWh — a deliberate penalty equal to the worst published figure, so non-disclosure can never score better than disclosed-poor | Microsoft's published first-generation water-cooling figure, 24 June 2026; restated from Shehabi et al. 2016's 1.80 (a superseded modelling assumption) | Calculator methodology v1.6, 13 August 2026 |
-| Segment attribution | Host grid intensity to 0.055 kWh/GB; audience-weighted intensity to 0.139; world figure to all 0.106 embodied | Calculator methodology v1.6, section 5.3 below | v1.5, July 2026; verified in the shipped tool 13 August 2026 |
+| Segment attribution | Host grid intensity to 0.055 kWh/GB; audience-weighted intensity to 0.139; world figure to all 0.106 embodied | Calculator methodology v1.7, section 5.3 below | v1.5, July 2026; verified in the shipped tool 13 August 2026 |
 
 The carbon fallback bands in 5.2 are the one set of constants with no single citable source.
 Their derivation is reconstructed in the
@@ -311,7 +314,7 @@ public builds).
 | 3 | 175 |
 | 2 | 320 |
 | 1 | 442 |
-| 0, or no host selected | 458.54 (the world average, `SWD_V4.globalCI`) |
+| 0, or no host selected | 459.03 (the world average, `SWD_V4.globalCI`) |
 
 The 0 point is deliberate and is documented in the code: an undisclosed host is treated as
 grid-average, **not** better than average. Note that 0 is therefore worse than 1 — which is the
@@ -325,8 +328,8 @@ figure.
 | 4 | 0.003 |
 | 3 | 0.12 |
 | 2 | 0.5 |
-| 1 | 1.5 |
-| 0, or no host selected | 1.8 |
+| 1 | 2.30 |
+| 0, or no host selected | 2.30 |
 
 **The water bands must not invert at the bottom.** An earlier version of the calculator
 returned a *better* water use effectiveness for a host scoring 0, and for "no host selected",
@@ -341,9 +344,10 @@ authoritative for them; cite its current version.** Water figures produced under
 v1.5 or earlier understate use for a host scoring 0 or 1 and must be restated rather than
 carried forward.
 
-One citation trap is worth keeping: **1.80 L/kWh is not a citation for this band.** The figure
-is widely repeated, but the Green Grid's 2011 value of the same number is a source-side
-grid-water intensity (EWIF) — a different metric that coincidentally shares the value.
+One citation trap is worth keeping: **1.80 L/kWh is not a citation for these bands.** The figure
+is widely repeated, and band 0 used it until calculator v1.6 — but the Green Grid's 2011 value of
+the same number is a source-side grid-water intensity (EWIF), a different metric that
+coincidentally shares the value.
 
 **What these bands are, and are not.** They are a judgement mapping from a qualitative score to
 a physical quantity, not a measured relationship. The values sit close to the raw metrics
@@ -352,7 +356,13 @@ recorded for providers at the same score — band 3 for carbon (175) is Azure's 
 published WUE — which is how they were calibrated. The derivation of the carbon bands is
 reconstructed in the calculator methodology; what that reconstruction can and cannot establish
 is set out in section 10, and the honest position is that bands 2 and 1 are calibrated in shape
-but not in magnitude. The water bands carry published figures at both ends.
+but not in magnitude. **The water bands are not all published figures.** Band 3's 0.12 (above)
+and band 1's 2.30 are — AWS's and Microsoft's own, both self-reported. Band 2's 0.50 sits just
+above LBNL's published 0.45–0.48 projection rather than on it; band 4's 0.003 is a judgement
+within LBNL's "near zero" for air-cooled systems; and band 0 is a declared **policy value**, set
+equal to the worst published figure so that non-disclosure cannot score better than
+disclosed-poor. The calculator methodology's provenance table carries each band's basis and
+whether it is independent.
 
 Any output resting on a band rather than a raw metric is labelled as score-derived, and the
 distinction is carried into the Carbon Reduction Plan data block. A band is an estimate about a
@@ -367,7 +377,7 @@ provider that has not published, and it is never presented as a measurement.
 |---|---|---|
 | `OP_DC_SHARE` | 0.055 kWh/GB | The **host's** grid |
 | `OP_NONDC_SHARE` | 0.139 kWh/GB (network 0.059 + device 0.080) | The **audience-weighted** regional grid |
-| `EMBODIED_SHARE` | 0.106 kWh/GB, 35% of the total | The **world** figure, 458.54 g CO₂e/kWh, regardless of host or audience |
+| `EMBODIED_SHARE` | 0.106 kWh/GB, 35% of the total | The **world** figure, 459.03 g CO₂e/kWh, regardless of host or audience |
 
 Water uses operational data-centre energy alone (0.055 kWh/GB) against WUE.
 
@@ -499,11 +509,26 @@ defence product pages; documented investigative reporting on military supply. Se
 and procurement search for the company plus defence, military and contract terms; the
 company's own solutions pages for a defence or intelligence product line — active
 defence-sector marketing is itself a finding.
+*Self-defence exemption:* where defence work supplies a state that meets the framework's
+self-defence test (criterion 10), record the resolution relied on and the date it was read, and
+score the actual-use part as the framework sets out. A case the test does not settle goes to the
+publisher for a recorded judgement.
 
-**C11 Political involvement.** OpenSecrets (US federal lobbying and spending);
-jurisdiction-appropriate lobbying registers (the UK and EU registers for companies active
-there); the company's own political-activity report where one exists. Search: OpenSecrets by
-company name; home-jurisdiction register; one news search for political controversy.
+**C11 Political involvement.** The US federal lobbying register (Lobbying Disclosure Act
+filings, at lda.gov) for United States federal lobbying; OpenSecrets for political spending and
+for analysis, but never for a nil; jurisdiction-appropriate lobbying registers (the UK and EU
+registers for companies active there); the company's own political-activity report where one
+exists. Search: the US register by company name, both as a client and as a registrant; the EU
+Transparency Register; the home-jurisdiction register; one news search for political
+controversy. A nil must come from a register, and only after that register has passed a
+positive control (a company known to lobby is found) and a negative control (a nonsense name
+returns nothing) in the same session. OpenSecrets can show that a company lobbies, but it
+cannot show that a company does not: its name search misses companies that file under a
+different name, and its summary pages have shown US$0 for a company whose outside firm reported
+spending. When totalling a year from the US register, use the company's own reported expenses
+where it files for itself, because these include what it pays outside firms; otherwise add up
+the outside firms' reported income. Take the latest filing for each quarter, because amendments
+replace earlier reports.
 
 **C12 Privacy and data governance.** Jurisdiction first (which legal regimes can reach the
 data — the company-level core); then regulator enforcement records (EU and UK data-protection
@@ -536,9 +561,13 @@ with the deployer. Each override carries its own note and inherits the base cell
 
 ## 10. Decisions raised, not made
 
-**One outstanding.** The release check does not enforce source-and-date on calculator
-constants, so a constant can still be added or changed carrying neither. Recorded as open
-rather than settled.
+**None outstanding, as of 11 September 2026.** The last one — the release check did not
+enforce source-and-date on calculator constants — is closed by **E17**. E17 reads the Model
+inputs summary in the calculator methodology and fails the release check on two conditions:
+a governed constant with no row, and a row with an empty source or date cell. It also reads
+the `SWD_V4` and `GRID_CI` objects in the shipped page and fails on any numeric key it does
+not govern, so a new constant cannot arrive undocumented. A judgement value passes, but only
+if the row says it is one. A blank does not pass, and neither does "TBC".
 
 Every other decision this document raised has been taken and applied, and each is described in
 the section it affects: the `fullstack`/`engine` split and the dissolution of the `cloud`

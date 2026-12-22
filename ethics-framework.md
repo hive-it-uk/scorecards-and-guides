@@ -1,8 +1,10 @@
 # A framework for assessing the ethics, social impact and environmental impact of online ecosystems
 
-**Version 4.0 — foundation document**
+**Version 4.1 — foundation document**
 
 This is the foundation document for the framework. It sets out the method, the criteria and the scoring logic. It is written to be adopted by anyone: a third party should be able to build a conforming scorecard for a domain this framework's authors have never covered, using only this document and the requirements in section 6. Tools built from it must state which version of the framework they conform to.
+
+> **What changed in version 4.1.** Criterion 10 gains a self-defence exemption. Supplying the armed forces of a state that a UN General Assembly or Security Council resolution names as the victim of aggression is not penalised, while the attack continues. The red flag is unchanged: it applies whoever uses the product. Where no resolution settles the question, the publisher decides on collected evidence and records the decision as a judgement. Nothing else changes.
 
 > **What changed in version 4.** This version restructures the framework as a publishable, adoptable standard. Six groups of changes, decided and approved item by item in July 2026.
 >
@@ -20,7 +22,8 @@ This is the foundation document for the framework. It sets out the method, the c
 
 ## Version history (framework changes only)
 
-- **4.0 (2026)** — as above. *Amended 14 August 2026: the composite's default in section 4's results hierarchy changed from "off by default and shown on request" to "shown by default, always dismissible" — a readability decision; the hierarchy itself and the never-publish-alone rule are unchanged.* *Amended 9 September 2026: criterion 2's water citations closed. AWARE gained its primary source in section 8 — the WULCA method page and Boulay et al. (2018) — and the glossary entry now names the body that developed it. The off-site water proportion is restated from "roughly two-thirds" of the total footprint to about three-quarters of the **operational** footprint for US data centres in 2018, sourced to Siddik, Shehabi and Marston (2021), with a scarcity-weighted counterpoint alongside it: the uncited figure was both wrong and wrong in the direction that understated the problem. No score, criterion, weight or aggregation rule changed.*
+- **4.1 (2026)** — criterion 10 gained the self-defence exemption: supplying the armed forces of a state that a UN resolution names as the victim of aggression is not penalised while the attack continues; the red flag is unchanged. *Amended 17 December 2026: the link to the US lobbying register was repaired after the register moved from lda.senate.gov to lda.gov, and criterion 11's evidence list now says a finding of no lobbying should come from the register. An editorial correction: no criterion or score changes.*
+- **4.0 (2026)** — as described in the version 4 note above. *Amended 14 August 2026: the composite's default in section 4's results hierarchy changed from "off by default and shown on request" to "shown by default, always dismissible" — a readability decision; the hierarchy itself and the never-publish-alone rule are unchanged.* *Amended 9 September 2026: criterion 2's water citations closed. AWARE gained its primary source in section 8 — the WULCA method page and Boulay et al. (2018) — and the glossary entry now names the body that developed it. The off-site water proportion is restated from "roughly two-thirds" of the total footprint to about three-quarters of the **operational** footprint for US data centres in 2018, sourced to Siddik, Shehabi and Marston (2021), with a scarcity-weighted counterpoint alongside it: the uncited figure was both wrong and wrong in the direction that understated the problem. No score, criterion, weight or aggregation rule changed.*
 - **3.5 (2026)** — criterion 5 corrected: buying hardware or compute rather than making it does not remove the due-diligence duty. The OECD guidance places duties on downstream buyers; buying from a provider that does due diligence is not doing due diligence. This correction is the origin of version 4's quantity-versus-duty rule.
 - **3.4 (2026)** — recorded a gap: the framework could flag a product-specific risk but had no equivalent for a product-specific mitigation. Addressed in version 4.
 - **3.2 – 3.2.1 (2026)** — the tools moved to a single declared applicability table (each criterion and category resolving to one state), replacing three inconsistent treatments of inapplicable criteria; version 4 generalises that concept into framework vocabulary. A documented tool-level divergence from a published model's rating bands in this release is the worked example behind version 4's conformance statement.
@@ -672,6 +675,8 @@ These routes exist so the cap rewards openness rather than audit budgets: a smal
 - [ICRC position on autonomous weapon systems](https://www.icrc.org/en/document/icrc-position-autonomous-weapon-systems) — the humanitarian view, stressing human control.
 - [EU Dual-Use Regulation (EU) 2021/821](https://eur-lex.europa.eu/eli/reg/2021/821/oj) and the [Wassenaar Arrangement](https://www.wassenaar.org/) — export controls on dual-use technology.
 - The provider's own published acceptable-use or usage policy.
+- [UN Charter, Chapter VII, Article 51](https://www.un.org/en/about-us/un-charter/chapter-7) — the inherent right of self-defence if an armed attack occurs.
+- [UN General Assembly resolution ES-11/1, "Aggression against Ukraine"](https://documents.un.org/doc/undoc/gen/n22/293/36/pdf/n2229336.pdf) (2 March 2022) — the pattern case for the self-defence exemption.
 
 **How it varies by layer.** This is direct for AI models and hosting and platform providers, whose products can be put to military use and who can set limits. It is usually a minor factor for a pure CMS, though its licence and acceptable-use terms can still matter.
 
@@ -681,7 +686,21 @@ These routes exist so the cap rewards openness rather than audit budgets: a smal
 
 Broader support (logistics, communications, intelligence analysis, general cloud) is **scored**, not auto-flagged, and judged on the strength of limits and human control. **Decide before you assess where your line sits** — for example, whether real-time targeting telemetry alone should trigger the flag. This is the open question noted at the top of the document.
 
-**Scoring signals.** A high score (3–4) means clear, enforced limits on harmful military and weapons use, no loopholes dressed up as "national security" exceptions, meaningful human control where defence uses exist, full export-control compliance and openness about relationships. A low score (0–1) means no limits, no transparency, or evidence of use in systems that harm civilians or lack human control (which also triggers the red flag above).
+**Support for a state defending itself from armed attack.** Supplying the armed forces of a state that is defending itself from an armed attack is not penalised under this criterion. Score the actual-use part of the criterion as if that work were absent, and record the exemption and its evidence in the note. The limits part is still scored as usual: the provider's policies, human control, export-control compliance and openness all still count.
+
+The exemption applies when all three of these are true.
+
+- **The state is the recognised victim of aggression.** A resolution of the UN General Assembly or the UN Security Council names the state as the victim of aggression. A state's own claim is not enough. Nor is a letter to the Security Council under Article 51 of the UN Charter, because any party to a conflict can send one. For example, General Assembly resolution ES-11/1 of 2 March 2022 "deplores in the strongest terms the aggression by the Russian Federation against Ukraine", so supplying Ukraine's armed forces qualifies.
+- **The work supplies that state's armed forces.** It does not matter where the supplier is based. The supplier's other military and defence work is scored as usual.
+- **The work is done while the attack continues.** Work done after a ceasefire or a peace agreement is scored as usual; work done during the conflict keeps the exemption. The exemption does not depend on where the supplied forces operate, because a supplier cannot usually see or control that.
+
+**The red flag still applies.** A product that enables the selection of, or attack on, human targets without meaningful human control raises the red flag whoever uses it, including a state defending itself.
+
+**Where no resolution settles the question** — for example, because a permanent member of the Security Council has used its veto and the General Assembly has not acted — the exemption is a decision for the publisher. Collect the evidence first, such as court orders, sanctions decisions and UN votes, each with the date it was read. Record the decision as a judgement, and say in the note that it is one.
+
+This exemption concerns how a product is used, not what a provider's policy says. A "national security" exception in a provider's acceptable-use policy is still a loophole, and still lowers the score.
+
+**Scoring signals.** A high score (3–4) means clear, enforced limits on harmful military and weapons use, no loopholes dressed up as "national security" exceptions, meaningful human control where defence uses exist, full export-control compliance and openness about relationships. A low score (0–1) means no limits, no transparency, or evidence of use in systems that harm civilians or lack human control (which also triggers the red flag above). Supplying a state that meets the self-defence test above is not, by itself, a low-score signal.
 
 ---
 
@@ -705,7 +724,7 @@ Broader support (logistics, communications, intelligence analysis, general cloud
 
 - [EU Transparency Register](https://transparency-register.europa.eu/) — record of organisations seeking to influence EU policy.
 - [UK: Office of the Registrar of Consultant Lobbyists](https://registrarofconsultantlobbyists.org.uk/) — the statutory UK register — together with the parliamentary registers of members' interests.
-- [US: Lobbying Disclosure Act filings](https://lda.senate.gov/) — the statutory federal register — with [OpenSecrets](https://www.opensecrets.org/) for analysis of US lobbying and political spending.
+- [US: Lobbying Disclosure Act filings](https://lda.gov/api/v1/) — the statutory federal register, which moved from lda.senate.gov; the link is its public data interface — with [OpenSecrets](https://www.opensecrets.org/) for analysis of US lobbying and political spending. A finding of no lobbying should come from the register, not from OpenSecrets.
 - [Canada: Registry of Lobbyists](https://lobbycanada.gc.ca/) — the federal register maintained by the Office of the Commissioner of Lobbying.
 - [OECD Principles for Transparency and Integrity in Lobbying](https://www.oecd.org/en/topics/lobbying.html) — the international reference where no national register exists.
 
@@ -1061,6 +1080,7 @@ All links were checked against official or recognised sources. Standards are upd
 
 - [EU Transparency Register](https://transparency-register.europa.eu/)
 - [UK Consultant Lobbying Register](https://www.gov.uk/guidance/consultant-lobbying-register)
+- [US Lobbying Disclosure Act filings](https://lda.gov/api/v1/)
 - [OpenSecrets](https://www.opensecrets.org/)
 
 **Privacy and security**
@@ -1143,6 +1163,6 @@ All links were checked against official or recognised sources. Standards are upd
 
 ---
 
-*End of foundation document, version 4.0. Tools built from this document each publish their own methodology document and conformance statement, as section 6 requires, and state the framework version they conform to.*
+*End of foundation document, version 4.1. Tools built from this document each publish their own methodology document and conformance statement, as section 6 requires, and state the framework version they conform to.*
 
 *© Hive IT 2026. Licensed under [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) — you may copy, adapt and use this work, including commercially, provided you credit Hive IT and the Online Ecosystem Ethics Framework (OEEF).*

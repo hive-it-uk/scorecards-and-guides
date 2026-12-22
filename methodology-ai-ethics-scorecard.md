@@ -1,10 +1,12 @@
 # AI ethics scorecard — methodology
 
-**Version 1.0 — approved 13 August 2026.** Companion to the
+**Version 1.1 — approved 17 December 2026.** Companion to the
 [Online Ecosystem Ethics Framework v4](guide-framework.html). This document covers the
 **scoring** of AI model providers and model families: what kinds of thing the scorecard
 assesses, which criteria apply to them and in which state, what a competent search checks,
 and how an entry composes into a stack.
+
+> **What changed in version 1.1** (17 December 2026). Two changes. First, the criterion 11 search instruments: the US federal lobbying register replaces OpenSecrets as the source of a nil, every nil needs a positive and a negative control, and the method for totalling a year from the register is set out. Three nils taken from OpenSecrets had proved false. Second, stale references to the calculator methodology, which pointed to v1.6, now point to v1.7, the current version, whose grid figures these documents already used. No score or figure changes. Version 1.0 was approved on 13 August 2026.
 
 Section 10 lists the decisions this document raises but does not settle.
 
@@ -330,7 +332,7 @@ such.
 **Reference models and standards.** Software Carbon Intensity for AI (Green Software
 Foundation) and ITU-T L.1801 are the applicable measurement frameworks; neither is
 implemented as a calculation in this tool. Where a stack-level carbon figure is needed, the
-segmented Sustainable Web Design v4 model in `stack-impact-calculator-methodology.md` v1.6 is
+segmented Sustainable Web Design v4 model in `stack-impact-calculator-methodology.md` v1.7 is
 the tool of record, not this one.
 
 ---
@@ -431,13 +433,28 @@ partnerships; documented investigative reporting on military supply. *Search:* t
 usage or acceptable-use policy, and its archived earlier versions — a removed prohibition is
 itself a finding; news and procurement search for the company plus defence, intelligence and
 national-security terms; the company's own solutions pages for a defence product line.
+*Self-defence exemption:* where defence work supplies a state that meets the framework's
+self-defence test (criterion 10), record the resolution relied on and the date it was read, and
+score the actual-use part as the framework sets out. A case the test does not settle goes to the
+publisher for a recorded judgement.
 
-**C11 Political involvement.** OpenSecrets for United States federal lobbying and spending;
-jurisdiction-appropriate lobbying registers for companies active in the United Kingdom and
-European Union; the company's own political-activity report where one exists; reporting on
-sector-level lobbying, which in this domain increasingly runs through energy and data-centre
-siting rather than technology policy. *Search:* OpenSecrets by company name; home-jurisdiction
-register; one news search for political controversy or campaign spending.
+**C11 Political involvement.** The US federal lobbying register (Lobbying Disclosure Act
+filings, at lda.gov) for United States federal lobbying; OpenSecrets for political spending and
+for analysis, but never for a nil; jurisdiction-appropriate lobbying registers for companies
+active in the United Kingdom and European Union; the company's own political-activity report
+where one exists; reporting on sector-level lobbying, which in this domain increasingly runs
+through energy and data-centre siting rather than technology policy. *Search:* the US register
+by company name, both as a client and as a registrant; the EU Transparency Register; the
+home-jurisdiction register; one news search for political controversy or campaign spending. A
+nil must come from a register, and only after that register has passed a positive control (a
+company known to lobby is found) and a negative control (a nonsense name returns nothing) in
+the same session. OpenSecrets can show that a company lobbies, but it cannot show that a
+company does not: its name search misses companies that file under a different name, and its
+summary pages have shown US$0 for a company whose outside firm reported spending. When
+totalling a year from the US register, use the company's own reported expenses where it files
+for itself, because these include what it pays outside firms; otherwise add up the outside
+firms' reported income. Take the latest filing for each quarter, because amendments replace
+earlier reports.
 
 **C12 Privacy, security and data governance.** Jurisdiction first — which legal regimes can
 compel access to the data. Then: data-protection regulator enforcement records in the European

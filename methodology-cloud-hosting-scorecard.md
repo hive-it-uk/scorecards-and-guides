@@ -1,12 +1,13 @@
 # Cloud and hosting scorecard — methodology
 
-**Version 1.0 — approved 13 August 2026.** Companion to the
+**Version 1.1 — approved 17 December 2026.** Companion to the
 [Online Ecosystem Ethics Framework v4](guide-framework.html) and to the
-[stack impact calculator methodology](guide-stack-impact-calculator-methodology.html) v1.6,
-which holds the carbon and water model this tool refers to but does not implement. This
+[stack impact calculator methodology](guide-stack-impact-calculator-methodology.html) v1.7, which holds the carbon and water model this tool refers to but does not implement. This
 document covers the **scoring** of hosting and cloud infrastructure providers: what kinds of
 thing the scorecard assesses, which criteria apply to them and in which state, what a
 competent search checks, and how a provider composes into a stack.
+
+> **What changed in version 1.1** (17 December 2026). Two changes. First, the criterion 11 search instruments: the US federal lobbying register replaces OpenSecrets as the source of a nil, every nil needs a positive and a negative control, and the method for totalling a year from the register is set out. Three nils taken from OpenSecrets had proved false. Second, stale references to the calculator methodology, which pointed to v1.6, now point to v1.7, the current version, whose grid figures these documents already used. No score or figure changes. Version 1.0 was approved on 13 August 2026.
 
 Every statement below was checked against the published
 [cloud and hosting scorecard](hosting.html) and the data behind it, most recently on
@@ -311,14 +312,16 @@ methodology's decision list, not this one.
 **This tool performs no carbon or water calculation.** It is a scoring tool. The carbon and
 water model — the segmented Sustainable Web Design v4 model at 0.30 kWh/GB total with a
 0.067 kWh/GB data-centre segment, the Ember Yearly Electricity Data 2025 grid intensities
-(UK 217.33, EU 209.64, world 458.54 g CO₂e/kWh), the rescaled rating bands (0.111 g and
-0.334 g per page view) and the audience-weighting rule — lives in
+(UK 222.18, EU 210.13, world 459.03 g CO₂e/kWh, retrieved 9 September 2026), the rescaled
+rating bands (0.1115 g and 0.3345 g per page view) and the audience-weighting rule — lives in
 the [stack impact calculator methodology](guide-stack-impact-calculator-methodology.html)
-**v1.6** and is implemented in the tech-stack scorecard. Version 1.5 moved the embodied-energy grid attribution and corrected the score-0
+**v1.7** and is implemented in the tech-stack scorecard. Version 1.5 moved the embodied-energy grid attribution and corrected the score-0
 water band; version 1.6 (13 August 2026) restated the water bands at scores 1 and 0 to
 2.3 L/kWh, and its changelog says water figures published on v1.5 or earlier understate use for
-hosts at those bands and must be restated. So cite v1.6, and treat any figure in this domain
-carried over from an earlier calculation as superseded.
+hosts at those bands and must be restated; version 1.7 (9 September 2026) re-based the three grid
+intensities to one dated Ember retrieval, and its changelog says carbon figures published on v1.6
+or earlier understate carbon for any stack with a UK or EU audience share. So cite v1.7, and treat
+any figure in this domain carried over from an earlier calculation as superseded.
 
 **Where raw provider metrics live.** Grid carbon intensity, water use effectiveness and power
 usage effectiveness are held per provider in the **tech-stack** scorecard, which carries them
@@ -511,15 +514,29 @@ military, intelligence and surveillance terms; the company's own solutions pages
 sector line — active defence marketing is itself a finding. Reporting on named contracts
 (Project Nimbus is the pattern case in this domain) is treated as Verified where it rests on
 primary documents.
+*Self-defence exemption:* where defence work supplies a state that meets the framework's
+self-defence test (criterion 10), record the resolution relied on and the date it was read, and
+score the actual-use part as the framework sets out. A case the test does not settle goes to the
+publisher for a recorded judgement.
 
-**C11 Political involvement.** OpenSecrets for United States federal lobbying and spending;
-the UK and EU transparency registers for companies active there; the company's own
-political-activity report where one exists; reporting on trade-association and
-sector-level lobbying, which in this domain runs heavily through energy, planning and
-data-centre policy. *Search:* OpenSecrets by company name; home-jurisdiction register; one news
+**C11 Political involvement.** The US federal lobbying register (Lobbying Disclosure Act
+filings, at lda.gov) for United States federal lobbying; OpenSecrets for political spending and
+for analysis, but never for a nil; the UK and EU transparency registers for companies active
+there; the company's own political-activity report where one exists; reporting on
+trade-association and sector-level lobbying, which in this domain runs heavily through energy,
+planning and data-centre policy. *Search:* the US register by company name, both as a client
+and as a registrant; the EU Transparency Register; the home-jurisdiction register; one news
 search for political spending or controversy. For small providers with no register entry,
 absence of lobbying is a genuine finding and is recorded as such with its source — a nil return
-from a register is evidence, not a gap.
+from a register is evidence, not a gap. A nil must come from a register, and only after that
+register has passed a positive control (a company known to lobby is found) and a negative
+control (a nonsense name returns nothing) in the same session. OpenSecrets can show that a
+company lobbies, but it cannot show that a company does not: its name search misses companies
+that file under a different name, and its summary pages have shown US$0 for a company whose
+outside firm reported spending. When totalling a year from the US register, use the company's
+own reported expenses where it files for itself, because these include what it pays outside
+firms; otherwise add up the outside firms' reported income. Take the latest filing for each
+quarter, because amendments replace earlier reports.
 
 **C12 Privacy, security and data governance.** Jurisdiction first — which regimes can compel
 access, including extraterritorial reach such as the United States CLOUD Act for
